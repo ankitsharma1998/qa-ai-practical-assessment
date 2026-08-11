@@ -1,0 +1,31 @@
+{
+  "defaultUser": {
+    "email": "customer@practicesoftwaretesting.com",
+    "password": "welcome01"
+  },
+  "invalidUser": {
+    "email": "invalid@test.com",
+    "password": "wrongpassword"
+  },
+  "newUserTemplate": {
+    "first_name": "Test",
+    "last_name": "User",
+    "dob": "1990-01-01",
+    "address": "123 Test Street",
+    "city": "TestCity",
+    "state": "TestState",
+    "country": "IN",
+    "postcode": "400001",
+    "phone": "9876543210",
+    "password": "Welcome@123"
+  },
+  "billingDetails": {
+    "billing_street": "Test Street 123",
+    "billing_city": "Mumbai",
+    "billing_state": "Maharashtra",
+    "billing_country": "IN",
+    "billing_postal_code": "400001",
+    "payment_method": "cash-on-delivery",
+    "payment_details": {}
+  }
+}
