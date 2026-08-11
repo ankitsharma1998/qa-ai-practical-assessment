@@ -1,0 +1,12 @@
+TC_ID,Type,Category,Tag,Title,Precondition,Steps,Expected Result,Priority
+TC-API-01,API,Authentication,@smoke,Register new user via API,None,"POST /users/register with valid user payload",201 Created with user ID and email in response,High
+TC-API-02,API,Authentication,@smoke,Login and obtain bearer token,User registered,"POST /users/login with email and password",200 OK with access_token field,High
+TC-API-03,API,Authentication,@regression,Login with invalid credentials,None,"POST /users/login with non-existent email",401 Unauthorized response,High
+TC-API-04,API,Cart,@smoke,Create cart and add product,User authenticated,"1. POST /carts 2. GET /products 3. POST /carts/{id} with product_id and quantity",201 cart created then 200 product added,High
+TC-API-05,API,Cart,@regression,Add product with invalid quantity,User has cart,"POST /carts/{id} with quantity=0",400 or 422 validation error response,Medium
+TC-API-06,API,Invoice,@smoke,Generate invoice with valid cart,Cart has items,"POST /invoices with billing details and cart_id",200/201 with invoice ID returned,High
+TC-API-07,API,Invoice,@regression,Generate invoice with empty cart,Empty cart created,"POST /invoices with cart_id of empty cart",400/422/404 error response,Medium
+TC-API-08,API,Products,@regression,Retrieve product list,None,"GET /products",200 with data array containing product objects,Low
+TC-API-09,API,Products,@regression,Get product details by ID,At least one product exists,"1. GET /products 2. GET /products/{id} from response",200 OK with product id name and price fields,Medium
+TC-API-10,API,Invoice,@regression,List invoices for authenticated user,User authenticated with prior purchase,"GET /invoices with valid bearer token",200 OK with array of user invoices,Medium
+TC-API-11,API,Cart,@regression,Create cart without authentication token,None,"POST /carts without Authorization header",401 Unauthorized response,High

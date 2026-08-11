@@ -1,0 +1,16 @@
+TC_ID,Type,Category,Tag,Title,Precondition,Steps,Expected Result,Priority
+TC-UI-02,UI,Registration,@regression,Registration with existing email,User is on registration page,"1. Navigate to /auth/register 2. Use existing email 3. Click Register",Error message: email already exists,Medium
+TC-UI-04,UI,Login,@regression,Login with invalid password,User is on login page,"1. Enter valid email with wrong password 2. Click Login",Error: Invalid email or password,High
+TC-UI-06,UI,Cart,@regression,Update product quantity in cart,User has item in cart,"1. Go to cart 2. Change quantity to 3 3. Tab out",Cart total reflects new quantity,Medium
+TC-UI-07,UI,Invoice,@regression,View generated invoice,User has completed a purchase,"1. Go to My Invoices 2. Click latest invoice",Invoice details page with items and total,Medium
+TC-UI-08,UI,Cart,@regression,Remove item from cart,User has items in cart,"1. Go to cart 2. Click delete on item",Item removed and empty cart message shown,Medium
+TC-API-03,API,Auth,@regression,Login with invalid credentials,None,"POST /users/login with wrong password",401 Unauthorized,High
+TC-API-05,API,Cart,@regression,Add product with invalid quantity,User has cart,"POST /carts/{id} with quantity=0",400 or 422 validation error,Medium
+TC-API-07,API,Invoice,@regression,Generate invoice with empty cart,User has empty cart,"POST /invoices with empty cart_id",400/422 error response,Medium
+TC-API-08,API,Products,@regression,Retrieve product list,None,"GET /products",200 with product array containing id/name/price,Low
+TC-UI-09,UI,Logout,@regression,User logout after login,User is logged in,"1. Open account menu 2. Click Logout",Sign In link visible; user session ended,Medium
+TC-UI-11,UI,Checkout,@regression,Checkout with empty cart blocked,User logged in with empty cart,"1. Go to cart 2. Verify empty state 3. Try to proceed",Empty cart message shown; checkout cannot proceed,High
+TC-UI-12,UI,Registration,@regression,Registration with missing fields,User on registration page,"1. Leave mandatory fields blank 2. Click Register",Validation errors shown; stays on register page,Medium
+TC-API-09,API,Products,@regression,Get product details by ID,Product list available,"1. GET /products 2. GET /products/{id}",200 with product id/name/price in response,Medium
+TC-API-10,API,Invoice,@regression,List invoices for authenticated user,User has completed purchase,"GET /invoices with bearer token",200 with invoice array for the user,Medium
+TC-API-11,API,Cart,@regression,Create cart without authentication,None,"POST /carts without Authorization header",401 Unauthorized response,High

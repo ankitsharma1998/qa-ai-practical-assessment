@@ -1,0 +1,9 @@
+TC_ID,Type,Category,Tag,Title,Precondition,Steps,Expected Result,Priority
+TC-UI-01,UI,Registration,@smoke,Successful user registration,User is on registration page,"1. Navigate to /auth/register 2. Fill all fields 3. Click Register",Redirected to login page,High
+TC-UI-03,UI,Login,@smoke,Successful login,User is registered,"1. Navigate to /auth/login 2. Enter valid credentials 3. Click Login",Logged in and nav menu visible,High
+TC-UI-05,UI,Checkout,@smoke,Full checkout with COD,User is logged in,"1. Add product to cart 2. Checkout 3. COD payment 4. Confirm twice",Invoice generated successfully,High
+TC-API-01,API,Auth,@smoke,Register new user via API,None,"POST /users/register with valid payload",201 with user ID returned,High
+TC-API-02,API,Auth,@smoke,Login and get bearer token,User registered,"POST /users/login with credentials",200 with access_token,High
+TC-API-04,API,Cart,@smoke,Create cart and add product,User authenticated,"1. POST /carts 2. GET /products 3. POST /carts/{id} with product",Product added to cart,High
+TC-API-06,API,Invoice,@smoke,Generate invoice via API,Cart has items,"POST /invoices with billing + cart_id",Invoice created with ID,High
+TC-UI-10,UI,Products,@smoke,Browse products and view details,User is on home page,"1. Navigate to / 2. Verify product list 3. Open first product",Product detail page shows name and unit price,High
