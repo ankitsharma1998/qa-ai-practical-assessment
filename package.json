@@ -1,0 +1,16 @@
+{
+  "name": "qa-ai-practical-assessment",
+  "version": "1.0.0",
+  "description": "QA AI Practical Assessment - Practice Software Testing Toolshop",
+  "scripts": {
+    "test": "cd PrismStructure && npx playwright test",
+    "test:smoke": "cd PrismStructure && npx playwright test --grep @smoke",
+    "test:regression": "cd PrismStructure && npx playwright test --grep @regression",
+    "test:ui": "cd PrismStructure && npx playwright test tests/ui/",
+    "test:api": "cd PrismStructure && npx playwright test tests/api/",
+    "report": "cd PrismStructure && npx playwright show-report"
+  },
+  "keywords": ["playwright", "qa", "automation", "testing"],
+  "author": "",
+  "license": "ISC"
+}
